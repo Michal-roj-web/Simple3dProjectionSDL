@@ -1,1 +1,4 @@
 render
+win64/renderwin.exe
+web/render.js
+web/render.wasm
