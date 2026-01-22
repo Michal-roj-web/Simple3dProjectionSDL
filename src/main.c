@@ -10,6 +10,30 @@
 // prototypes
 long currentMillis();
 
+void iterate()
+{
+        Cycle();
+        Init_scene(0);
+}
+
+void realiterate()
+{
+    long start = 0;
+    long stop = 0;
+    start = currentMillis();
+    while(1)
+    {
+        eventsearch();
+        stop = currentMillis();
+        if(stop - start > 1000/100)
+        {
+            Cycle();
+            start = currentMillis();
+        }
+        Init_scene(0);
+    }
+}
+
 
 int main()
 {
@@ -20,18 +44,13 @@ int main()
 
     start = currentMillis();
     
-    while(1)
-    {
-        eventsearch();
-        stop = currentMillis();
+    #ifdef __EMSCRIPTEN__
+    emscripten_set_main_loop(iterate, 0, 1);
+    emscripten_set_main_loop_timing(EM_TIMING_SETTIMEOUT, 1000/100);
+    #else
+    realiterate();
+    #endif
 
-        if(stop - start > 1000/100)
-        {
-            Cycle();
-            start = currentMillis();
-        }
-        Init_scene(0);
-    }
 }
 
 long currentMillis() 
